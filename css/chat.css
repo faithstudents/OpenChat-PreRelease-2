@@ -1,0 +1,788 @@
+/* =========================
+   RESET
+========================= */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html, body {
+    height: 100%;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #121214;
+    color: #ddd;
+    overflow: hidden;
+}
+
+/* =========================
+   HEADER
+========================= */
+header {
+    height: 64px;
+    background-color: #121214;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 2rem;
+    font-weight: 600;
+    font-size: 1rem;
+    box-shadow: 0 1px 0 #2a2d31;
+    border-bottom: 1px solid #2a2d31;
+}
+
+header .left-aligned button {
+    background-color: #2a2d31;
+    color: #ddd;
+    border: none;
+    padding: 0.5rem 1rem;
+    border-radius: 6px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+header .left-aligned #logoutBtn {
+    background-color: #ff0000;
+}
+
+header .left-aligned button:hover {
+    background-color: #3a3d42;
+}
+
+/* =========================
+   MAIN LAYOUT
+========================= */
+#chat-section {
+    display: flex;
+    height: calc(100vh - 64px);
+}
+
+/* =========================
+   SERVER SIDEBAR (#sidebar1)
+========================= */
+#sidebar1 {
+    width: 80px;
+    background-color: #121214;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 12px 0;
+    gap: 12px;
+    border-right: 1px solid #2a2d31;
+    overflow-y: auto;
+    flex-shrink: 0;
+}
+
+/* Server buttons */
+#sidebar1 button {
+    width: 48px;
+    height: 48px;
+    background-color: #1b1e22;
+    border-radius: 12px;
+    border: none;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s ease;
+    position: relative;
+}
+
+/* Button links inside */
+#sidebar1 button a.sidebar1-link {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    color: #ddd;
+    font-size: 0.8rem;
+    font-weight: 600;
+}
+
+/* Hover & active */
+#sidebar1 button:hover {
+    background-color: #3a3d42;
+    transform: scale(1.05);
+}
+
+#dms_button {
+    color: #fff;
+}
+
+#sidebar1 button.active:not(#main-chat) {
+    background-color: #555b61;
+}
+
+/* Online dot */
+#sidebar1 button::after {
+    content: '';
+    position: absolute;
+    bottom: 6px;
+    right: 6px;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background-color: #43b581;
+    display: none;
+    border-left: 3px solid #ffffff;
+}
+
+#sidebar1 button.online::after {
+    display: block;
+}
+
+/* Scrollbar */
+#sidebar1::-webkit-scrollbar {
+    width: 6px;
+}
+#sidebar1::-webkit-scrollbar-track {
+    background: #1e2124;
+}
+#sidebar1::-webkit-scrollbar-thumb {
+    background-color: #2a2d31;
+    border-radius: 3px;
+}
+#sidebar1::-webkit-scrollbar-thumb:hover {
+    background-color: #3a3d42;
+}
+
+/* =========================
+   CHAT SIDEBAR (#sidebar)
+========================= */
+#sidebar {
+    width: 280px;
+    height: 100%;
+    background-color: #121214;
+    padding: 1rem;
+    display: flex;
+    flex-direction: column;
+    overflow-y: auto;
+    flex-shrink: 0;
+    justify-content: space-between;
+    border-right: 1px solid #2a2d31;
+    overflow-y: auto;
+}
+
+#sidebar h2 {
+    font-size: 1.2rem;
+    color: #ddd;
+    margin-bottom: 1rem;
+}
+
+/* Chat buttons */
+#sidebar button, #sidebar .sidebar-link {
+    background-color: #2a2d31;
+    color: #ddd;
+    border: none;
+    padding: 10px 16px;
+    border-radius: 6px;
+    text-align: left;
+    margin-bottom: 6px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+#sidebar button:hover, #sidebar .sidebar-link:hover {
+    background-color: #3a3d42;
+}
+
+/* Profile section */
+#profile {
+    position: absolute;
+    width: 342px;
+    margin-top: auto;
+    padding: 0.5rem;
+    background-color: #202024;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    transition: all 0.2s ease;
+    z-index: 999;
+    bottom: 5px;
+    left: 8px;
+    justify-content: space-between;
+    height: 60px;
+}
+
+#profile #profile_info_container {
+    display: flex;
+    flex-direction: row;
+    gap: 12px;
+    width: 175px;
+    padding: 2px 8px;
+    cursor: pointer;
+    border-radius: 5px;
+}
+
+#profile #profile_info_container:hover {
+    background-color: #3a3d42;
+}
+
+#profile #settings_btn {
+    background: none;
+    padding: 8px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    color: #ccc;
+    font-size: 28px;
+}
+
+#profile #settings_btn:hover {
+    background-color: #3a3d42;
+}
+
+#profile #notifications_toggle {
+    background: none;
+    padding: 8px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    color: #ccc;
+    font-size: 20px;
+}
+
+#profile #notifications_toggle:hover {
+    background-color: #3a3d42;
+}
+
+#profile img {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+}
+
+#profile .profile-info {
+    display: flex;
+    flex-direction: column;
+}
+
+#profile .profile-info span {
+    color: #ddd;
+    font-size: 0.85rem;
+}
+
+#profile .profile-info .profile-status {
+    color: #00ff00;
+    font-size: 14px;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+#profile .profile-info #profile-username {
+    font-size: 18px;
+}
+
+#channel-list {
+  list-style: none;   /* no bullets */
+  padding: 0;
+  margin: 0;
+}
+
+#channel-list li {
+  padding: 10px 14px;
+  margin: 4px 0;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+#channel-list li:hover {
+  background: #2a2d31;
+}
+
+#channel-list li.dm-user {
+  color: #ddd;
+  font-weight: 500;
+}
+
+#channel-list li.dm-user.active {
+  background: #3a3d42;
+  color: #fff;
+}
+
+/* =========================
+   CHAT WINDOW (#chat-window)
+========================= */
+#chat-window {
+    flex-grow: 1;
+    background-color: #1a1a1e;
+    display: flex;
+    flex-direction: column;
+    padding: 0;
+    overflow: hidden;
+}
+
+/* Messages list */
+#messages {
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+    overflow-y: auto;
+    scroll-behavior: smooth;
+}
+
+/* Individual message */
+#messages li {
+    background-color: #1a1a1e;
+    padding: 3px 12px;
+    border-radius: 1px;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    transition: all 0.2s ease;
+    width: 100%;
+    padding-left: 40px;
+}
+
+#messages li:hover {
+    background-color: #3a3d42;
+}
+
+/* Message username */
+.message-username {
+    font-weight: 600;
+    color: #43b581; /* green accent */
+    cursor: pointer;
+}
+
+.message-username:hover {
+    text-decoration: underline;
+}
+
+/* Message text */
+.message-content .message-text {
+    color: #ddd;
+    word-wrap: break-word;
+}
+
+/* Avatar */
+.message-avatar {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    flex-shrink: 0;
+}
+
+/* Make message content left-aligned */
+#messages li.message {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px; /* spacing between avatar and content */
+    margin-bottom: 8px;
+    justify-content: flex-start; /* <-- left-aligns content */
+}
+
+/* Ensure username + text stack vertically and align left */
+.message-content {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start; /* <-- forces left alignment */
+    text-align: left; /* for good measure */
+}
+
+/* Optional: text inside messages left-aligned */
+.message-text {
+    text-align: left;
+    color: #ddd;
+}
+
+.message-username {
+    font-weight: bold;
+    margin-bottom: 4px;
+}
+
+/* =========================
+   MESSAGE FORM
+========================= */
+#message-form {
+    display: flex;
+    gap: 0.5rem;
+    padding: 0.5rem;
+    padding-bottom: 0;
+    border-top: 1px solid #2a2d31;
+}
+
+#message-input {
+    flex-grow: 1;
+    background-color: #222327;
+    border: none;
+    border-radius: 4px;
+    padding: 1rem 1rem;
+    color: #ddd;
+    font-size: 1rem;
+}
+
+#message-input:focus {
+    outline: none;
+}
+
+#message-form button, label {
+    background-color: #222327;
+    color: #ddd;
+    border: none;
+    padding: 0.6rem 1.2rem;
+    border-radius: 8px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+#message-form button:hover, label:hover {
+    background-color: #3a3d42;
+}
+
+/* =========================
+   MODALS
+========================= */
+.modal-overlay,
+.modal {
+    display: none !important; /* force hidden */
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(30, 33, 36, 0.85);
+    align-items: center;
+    justify-content: center;
+    z-index: 100;
+}
+
+.modal-content {
+    background-color: #2a2d31;
+    padding: 1.5rem 2rem;
+    border-radius: 10px;
+    width: 320px;
+    max-width: 90%;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.6);
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
+.modal-content h2, .modal-content h3 {
+    color: #ddd;
+    font-size: 1.2rem;
+}
+
+.modal-content label {
+    color: #ddd;
+    font-size: 0.9rem;
+}
+
+.modal-content input {
+    padding: 0.5rem;
+    border-radius: 6px;
+    border: none;
+    background-color: #1e2124;
+    color: #ddd;
+}
+
+.modal-content button {
+    background-color: #3a3d42;
+    color: #ddd;
+    border: none;
+    padding: 0.5rem;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: all 0.2s ease;
+}
+
+.modal-content button:hover {
+    background-color: #555b61;
+}
+
+.close {
+    align-self: flex-end;
+    font-size: 1.2rem;
+    cursor: pointer;
+    color: #ddd;
+}
+
+/* =========================
+   SCROLLBARS
+========================= */
+#messages::-webkit-scrollbar,
+#sidebar::-webkit-scrollbar,
+#sidebar1::-webkit-scrollbar {
+    width: 6px;
+}
+
+#messages::-webkit-scrollbar-track,
+#sidebar::-webkit-scrollbar-track,
+#sidebar1::-webkit-scrollbar-track {
+    background: #1e2124;
+}
+
+#messages::-webkit-scrollbar-thumb,
+#sidebar::-webkit-scrollbar-thumb,
+#sidebar1::-webkit-scrollbar-thumb {
+    background-color: #2a2d31;
+    border-radius: 3px;
+}
+
+#messages::-webkit-scrollbar-thumb:hover,
+#sidebar::-webkit-scrollbar-thumb:hover,
+#sidebar1::-webkit-scrollbar-thumb:hover {
+    background-color: #3a3d42;
+}
+
+/* Grouped messages (no avatar, username) */
+.message-grouped .message-content {
+    margin-left: 47px; /* adjust the value to your desired shift */
+    gap: 0.1rem !important; /* tiny spacing if needed */
+    margin-top: 0; /* remove any extra margin */
+    padding-top: 2px; /* optional small padding */
+}
+
+/* Container for username + reply button */
+.message-content {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    width: 100%; /* <-- full width to prevent misalignment */
+}
+
+.message-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%; /* <-- ensures reply button stays right */
+    flex-shrink: 0; /* prevents it from shrinking on small messages */
+}
+
+.reply-btn {
+    flex-shrink: 0; /* ensures it never compresses */
+    margin-right: 50px;
+    opacity: 0;
+    pointer-events: none; /* prevents clicks when hidden */
+    transition: opacity 0.2s ease;
+}
+
+.message:hover .reply-btn {
+    opacity: 1;
+    pointer-events: auto; /* allow clicks now */
+}
+
+/* Reply button style stays */
+.reply-btn {
+    background-color: transparent;
+    border: none;
+    color: #00aaff;
+    font-size: 0.85rem;
+    cursor: pointer;
+    padding: 2px 4px;
+    border-radius: 4px;
+    transition: background-color 0.2s, color 0.2s;
+}
+
+.reply-btn:hover {
+    background-color: rgba(0, 170, 255, 0.1);
+    color: #0077cc;
+}
+
+/* Message text always below header */
+.message-text {
+    color: #ddd;
+    word-wrap: break-word;
+    margin-left: 0;  /* ensures it aligns under username */
+    margin-top: 2px;
+}
+
+.message-reply {
+    background-color: #f1f1f1;
+    padding: 4px 8px;
+    border-left: 2px solid #48BB78;
+    border-radius: 4px;
+    margin-bottom: 4px;
+    color: #000000;
+}
+
+/* Reply preview container */
+#reply-preview {
+    display: none;
+    background-color: #2f3136 !important; /* dark gray background */
+    color: #ddd;                /* light text color */
+    padding: 8px 12px;
+    border-left: 4px solid #7289da; /* accent */
+    border-radius: 4px;
+    margin-bottom: 6px;
+    font-size: 0.9rem;
+    position: relative;
+    height: 120px;             /* fixed height */
+    white-space: normal;
+    word-wrap: break-word;
+}
+
+/* Username inside the preview */
+#reply-user {
+    font-weight: bold;
+    color: #00b0f4; /* Discord username-blue */
+    margin-right: 6px;
+}
+
+/* Message text inside preview */
+#reply-text {
+    color: #dcddde; /* Discord message gray */
+}
+
+/* Cancel (×) button */
+#cancel-reply {
+    position: absolute;
+    right: 8px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: none;
+    border: none;
+    color: #b9bbbe;
+    font-size: 16px;
+    cursor: pointer;
+    transition: color 0.2s;
+}
+
+#cancel-reply:hover {
+    color: #fff;
+}
+
+.delete-btn {
+    background: transparent;
+    border: none;
+    color: #ff5555;
+    margin-left: 8px;
+    cursor: pointer;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.2s ease;
+}
+
+.message:hover .delete-btn {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.delete-btn:hover {
+    color: #ff7777;
+}
+
+/* MOBILE ENHANCEMENTS */
+@media (max-width: 768px) {
+    header {
+        font-size: 1rem;
+        padding-left: 8px;
+    }
+
+  /* Collapse the sidebar entirely so chat window fills the space */
+  #sidebar {
+    width: 0;
+    padding: 0;
+    overflow: hidden;
+    transition: width 0.3s ease, padding 0.3s ease;
+    flex-shrink: 0;
+  }
+
+  /* Sidebar opens (e.g. when clicking DMs) */
+  #sidebar.show {
+    width: 240px; /* Or 80% if you want dynamic */
+    padding: 1rem;
+  }
+
+  /* Sidebar overlay for background dimming */
+  #sidebar-overlay {
+    display: none;
+    position: fixed;
+    top: 64px;
+    left: 0;
+    width: 100%;
+    height: calc(100vh - 64px);
+    background-color: rgba(0, 0, 0, 0.6);
+    z-index: 99;
+  }
+
+  #sidebar-overlay.active {
+    display: block;
+  }
+}
+
+/* Container for message buttons */
+.message .button-container {
+    display: flex;
+    gap: 6px;
+    position: absolute;
+    right: 8px;
+    top: -30px;
+    padding: 6px 10px;
+    border-radius: 8px;
+    background: rgba(58, 61, 66, 0.9);
+    backdrop-filter: blur(6px);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.4);
+    align-items: center;
+    opacity: 0;
+    transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+/* Show on hover */
+.message:hover .button-container {
+    opacity: 1;
+    transform: translateY(-2px);
+}
+
+/* All buttons inside */
+.message .button-container button {
+    background: #2d2f33;
+    color: #fff;
+    border: none;
+    padding: 6px 10px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 0.85rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.2s ease, transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+/* Hover effect for buttons */
+.message .button-container button:hover {
+    background: #48BB78; /* green accent, matches username color */
+    transform: scale(1.1);
+    box-shadow: 0 2px 8px rgba(0,0,0,0.3);
+}
+
+/* Reaction button with emoji */
+.message .reaction-btn {
+    font-size: 1.1rem;
+    padding: 4px 8px;
+}
+
+/* More menu dropdown */
+.message .more-btn + div {
+    display: none;
+    flex-direction: column;
+    position: absolute;
+    top: 32px;
+    right: 0;
+    background: rgba(0,0,0,0.95);
+    border-radius: 8px;
+    padding: 6px 0;
+    min-width: 120px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.5);
+    z-index: 1001;
+}
+
+/* Dropdown items */
+.message .more-btn + div div {
+    padding: 8px 12px;
+    cursor: pointer;
+    color: #fff;
+    transition: background 0.15s ease;
+}
+
+.message .more-btn + div div:hover {
+    background: #48BB78;
+    color: #000;
+}
